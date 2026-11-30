@@ -1,6 +1,6 @@
 import { searchBookmarks } from './search.mjs';
 
-let bookmarks = [
+const initialBookmarks = [
   { id: 'docker', title: 'Docker', address: 'https://docs.docker.com/' },
   { id: 'git', title: 'Git', address: 'https://git-scm.com/doc' },
   { id: 'compose', title: 'Docker Compose', address: 'https://docs.docker.com/compose/' },
@@ -24,6 +24,38 @@ function webAddress(value) {
   }
 }
 
+const storageKey = 'link-shelf-course.v1';
+const storageStatus = document.querySelector('#storage-status');
+
+function readBookmarks() {
+  try {
+    const stored = localStorage.getItem(storageKey);
+    if (stored === null) return initialBookmarks;
+    const rows = JSON.parse(stored);
+    if (!Array.isArray(rows) || rows.some(row =>
+      typeof row?.id !== 'string' || typeof row.title !== 'string' || !row.title.trim() ||
+      typeof row.address !== 'string' || !webAddress(row.address)
+    ) || new Set(rows.map(row => row.id)).size !== rows.length) {
+      throw new Error('Invalid bookmark list');
+    }
+    return rows;
+  } catch {
+    storageStatus.textContent = 'Сохранённый список не загрузился. Показаны учебные закладки.';
+    return initialBookmarks;
+  }
+}
+
+let bookmarks = readBookmarks();
+
+function saveBookmarks() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(bookmarks));
+    storageStatus.textContent = '';
+  } catch {
+    storageStatus.textContent = 'Не удалось сохранить список. Изменения могут пропасть после обновления.';
+  }
+}
+
 function render() {
   const visible = searchBookmarks(bookmarks, search.value);
   clear.hidden = !search.value;
@@ -42,6 +74,7 @@ function render() {
     remove.setAttribute('aria-label', 'Удалить ' + bookmark.title + ' (' + new URL(bookmark.address).hostname + ')');
     remove.addEventListener('click', () => {
       bookmarks = bookmarks.filter(current => current.id !== bookmark.id);
+      saveBookmarks();
       render();
       search.focus();
     });
@@ -70,6 +103,7 @@ form.addEventListener('submit', event => {
   if (!address) return showError(addressField, 'Введите полный адрес с http:// или https://.');
 
   bookmarks = [...bookmarks, { id: crypto.randomUUID(), title, address }];
+  saveBookmarks();
   form.reset();
   search.value = '';
   render();

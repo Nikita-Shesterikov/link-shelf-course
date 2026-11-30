@@ -43,3 +43,5 @@ form { display: grid; gap: .95rem; }
 .error { color: var(--error); }
 .error:empty { display: none; }
 input[aria-invalid="true"] { border-color: var(--error); }
+.storage-note, .storage-status { margin-block-start: .8rem; color: var(--muted); }
+.storage-status:empty { display: none; }
