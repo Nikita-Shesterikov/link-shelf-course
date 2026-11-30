@@ -3,7 +3,7 @@ import { searchBookmarks } from './search.mjs';
 const initialBookmarks = [
   { id: 'docker', title: 'Docker', address: 'https://docs.docker.com/' },
   { id: 'git', title: 'Git', address: 'https://git-scm.com/doc' },
-  { id: 'compose', title: 'Docker Compose', address: 'https://docs.docker.com/compose/' },
+  { id: 'compose', title: 'Docker Compose', address: 'https://docs.docker.com/' },
 ];
 const search = document.querySelector('#search');
 const clear = document.querySelector('#clear');
