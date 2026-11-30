@@ -3,17 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личная коллекция полезных ссылок с поиском и хранением в браузере.">
   <title>Полка ссылок</title>
   <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
 </head>
 <body>
   <main>
-    <h1>Полка ссылок</h1>
-    <ul>
-      <li><a href="https://docs.docker.com/">Docker</a></li>
-      <li><a href="https://git-scm.com/doc">Git</a></li>
-      <li><a href="https://docs.docker.com/compose/">Docker Compose</a></li>
-    </ul>
+    <header class="hero">
+      <h1>Полка ссылок</h1>
+      <p>Сохраните полезные страницы и найдите их по части названия.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel collection" aria-labelledby="collection-title">
+        <h2 id="collection-title">Мои закладки</h2>
+        <label for="search">Поиск по названию</label>
+        <div class="search-row">
+          <input id="search" type="search" autocomplete="off" placeholder="Например, Docker">
+          <button id="clear" type="button" class="secondary" hidden>Сбросить</button>
+        </div>
+        <p id="result" class="result" role="status"></p>
+        <ul id="bookmarks" aria-label="Список закладок"></ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>
