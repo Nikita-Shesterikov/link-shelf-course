@@ -25,6 +25,21 @@
         <p id="result" class="result" role="status"></p>
         <ul id="bookmarks" aria-label="Список закладок"></ul>
       </section>
+      <section class="panel editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">Новая закладка</h2>
+        <form id="bookmark-form" novalidate>
+          <div>
+            <label for="title">Название</label>
+            <input id="title" maxlength="120" placeholder="Документация проекта" required>
+          </div>
+          <div>
+            <label for="address">Адрес</label>
+            <input id="address" type="url" maxlength="2048" placeholder="https://example.org" required>
+          </div>
+          <p id="form-error" class="error" role="alert"></p>
+          <button class="primary" type="submit">Добавить закладку</button>
+        </form>
+      </section>
     </div>
   </main>
 </body>

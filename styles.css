@@ -33,3 +33,13 @@ button { padding-inline: .7rem; cursor: pointer; font-weight: 600; }
 .search-row { display: flex; gap: .5rem; }
 .result { color: var(--muted); font-size: .95rem; margin-block-start: .85rem; }
 [hidden] { display: none !important; }
+.workspace { display: grid; align-items: start; gap: 1rem; }
+@media (min-width: 52rem) { .workspace { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+li { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+li a { min-width: 0; }
+form { display: grid; gap: .95rem; }
+.primary { border: 1px solid transparent; background: var(--accent); color: #071813; justify-self: start; }
+.primary:hover { background: #b4f9ee; }
+.error { color: var(--error); }
+.error:empty { display: none; }
+input[aria-invalid="true"] { border-color: var(--error); }
